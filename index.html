@@ -375,6 +375,16 @@ body.soudan .pr{border:2px dashed #b58200;background:#fffbea;padding:16px;box-sh
 .voice{display:grid;grid-template-columns:1fr 1.7fr;gap:0 60px;align-items:start}.voice .sc,.voice .ft{grid-column:1}.voice .n{font-size:92px;grid-row:auto}.voice .ft{font-size:22px}.voice h4{grid-column:2;grid-row:1;align-self:end}.voice ul{grid-column:2;grid-row:2/4;gap:14px}.voice .i{aspect-ratio:4/3}.voice a{grid-column:1}.voice li span:not(.i){font-size:13.5px}}
 .fixd li{display:grid;grid-template-columns:5.4em 1fr;gap:6px}
 @media(min-width:800px){.tours{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);grid-auto-columns:auto;overflow:visible}}
+.kind{display:grid;grid-template-columns:1fr 1.35fr 1fr;margin-top:22px;border-bottom:4px solid var(--sea)}
+.kind button{min-height:58px;padding:6px 4px;border:1px solid #b9cdd4;border-bottom:0;background:#fff;color:var(--ink);font:700 14px/1.45 var(--go);letter-spacing:0;cursor:pointer}
+.kind button+button{border-left:0}.kind button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+.tours[hidden],.stp[hidden]{display:none}
+.tours button{position:relative}.bd2{position:absolute;left:0;top:0;background:#fff;color:var(--ink);font:700 12px/1.6 var(--go);padding:3px 10px}.bd2.ok{background:var(--sun)}
+.five{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:20px}.five li{position:relative;grid-column:span 2;height:120px;overflow:hidden}.five li:nth-child(-n+2){grid-column:span 3;height:150px}
+.five b{position:absolute;inset:auto 0 0;padding:22px 8px 6px;color:#fff;font:700 14px/1.4 var(--go);background:linear-gradient(180deg,transparent,rgba(6,20,30,.8))}
+a.btn{text-align:center}
+@media(min-width:800px){.kind{max-width:760px}.kind button{font-size:16px}.tours.solo{grid-template-columns:repeat(5,1fr)}.five{grid-template-columns:repeat(5,1fr)}.five li:nth-child(n){grid-column:auto;height:240px}}
+.kind span{display:inline-block}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[
 {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"J-TRIP沖縄","item":"https://www.jtrip.co.jp/j-okinawa/"},{"@type":"ListItem","position":2,"name":"ケン・ホテル＆リゾート 沖縄5ホテル特集"}]},
@@ -410,14 +420,15 @@ body.soudan .pr{border:2px dashed #b58200;background:#fffbea;padding:16px;box-sh
 
 
 <section class="book" id="book"><div class="w">
-<h2 id="bh">ツアーを選ぶ</h2>
-<p class="sub" style="margin-top:8px">泊まるホテルが決まっているツアーです。気に入ったら、あとは日付と人数、お部屋を選ぶだけです。</p>
+<h2>ツアーを選ぶ</h2>
+<div class="kind" id="kind" role="group" aria-label="ツアーの選び方"><button type="button" data-m="solo">ホテル専用</button><button type="button" data-m="combo"><span>おすすめの</span><span>組み合わせ</span></button><button type="button" data-m="free">自由に選ぶ</button></div>
+<p class="sub" id="bs" style="margin-top:14px"></p>
 <div class="tours" id="tours" role="group" aria-label="ツアー"></div>
-<button type="button" class="txl all" id="all" hidden>8つのツアーをすべて見る</button>
-<p class="chk">8つのツアーは、これから造る専用ツアーの例です。</p>
+<button type="button" class="txl all" id="all" hidden>8つの組み合わせをすべて見る</button>
+<p class="chk" id="bc"></p>
 <div class="scr"><ol class="stp" id="stp"><li><b>1</b>ツアー</li><li><b>2</b>日付・人数</li><li><b>3</b>お部屋・便</li><li><b>4</b>確認</li></ol>
 <div class="pane" id="pane"></div></div>
-<p class="tip">見本のページです。実際の予約はされません。</p>
+<p class="tip" id="bt"></p>
 </div></section>
 
 <div id="zones"><section class="zone umi" id="umi" data-t="umi" style="--c:#00708f">
@@ -453,9 +464,9 @@ body.soudan .pr{border:2px dashed #b58200;background:#fffbea;padding:16px;box-sh
 </dl></details><a class="txl" href="https://www.jtrip.co.jp/hotel/47119/">名城ビーチのくわしい紹介</a></div>
 <figure><div class="sq"><img src="img/na7.jpg" data-n="na7" alt="海の見えるスパのトリートメントルーム" loading="lazy"></div><figcaption>スパ アユアラン。窓の外に、緑と海</figcaption></figure>
 </div>
-<div class="want" data-w="umi"><span class="tag"><span class="fin-only">この特集の特典（例）</span><span class="ask-only">これからご相談したい内容</span></span><h3>名城ビーチだけの特典</h3>
+<div class="want" data-w="umi"><span class="tag"><span class="fin-only">専用ツアーの特典（例）</span><span class="ask-only">これからご相談したい内容</span></span><h3>名城ビーチだけの特典</h3>
 <ul><li><b>専用料金</b><strong>この特集だけ<em>例</em></strong><i>ご相談中</i><span>3つのお部屋とも。クラブラウンジ付きも</span></li><li><b>館内利用券（1人1泊）</b><strong>1,000円分<em>例</em></strong><i>金額ご相談中</i><span>レストラン、バー、ショップで</span></li><li><b>ここだけの体験</b><strong>カバナ1回<em>例</em></strong><i>ご相談中</i><span>プールサイドのカバナ・ガゼボを1回</span></li><li><b>この日を狙え！夕食付きの連泊</b><strong>夕食1回<em>例</em></strong><i>対象日ご相談中</i><span>空いている日程を選んで、連泊のお客様へ</span></li></ul></div>
-<button type="button" class="btn go" data-go="umi" style="margin-bottom:90px">名城ビーチに泊まるツアーを見る</button>
+<button type="button" class="btn go" data-go="umi" style="margin-bottom:90px">名城ビーチ専用のツアーを見る</button>
 </div></section>
 
 <section class="zone machi" id="machi">
@@ -482,8 +493,8 @@ body.soudan .pr{border:2px dashed #b58200;background:#fffbea;padding:16px;box-sh
 <div><dt>空港から</dt><dd>モノレールで牧志駅まで約15分、駅から徒歩約7分</dd></div>
 <div><dt>館内</dt><dd>プール、ジム、バー、クラブラウンジ</dd></div>
 <div><dt>駐車</dt><dd>1泊 1,500円</dd></div>
-</dl></details><p><a class="txl" href="https://www.jtrip.co.jp/hotel/47028/">ハイアットのくわしい紹介</a><br><button type="button" class="btn go" data-go="hyatt">ハイアットに泊まるツアーを見る</button></p></div>
-<div class="want" data-w="hyatt"><span class="tag"><span class="fin-only">この特集の特典（例）</span><span class="ask-only">これからご相談したい内容</span></span><h3>ハイアットだけの特典</h3>
+</dl></details><p><a class="txl" href="https://www.jtrip.co.jp/hotel/47028/">ハイアットのくわしい紹介</a><br><button type="button" class="btn go" data-go="hyatt">ハイアット専用のツアーを見る</button></p></div>
+<div class="want" data-w="hyatt"><span class="tag"><span class="fin-only">専用ツアーの特典（例）</span><span class="ask-only">これからご相談したい内容</span></span><h3>ハイアットだけの特典</h3>
 <ul><li><b>専用料金</b><strong>この特集だけ<em>例</em></strong><i>ご相談中</i><span>クラブデラックスツインも</span></li><li><b>館内利用券（1人1泊）</b><strong>1,000円分<em>例</em></strong><i>金額ご相談中</i><span>レストランとバーで</span></li><li><b>ここだけの体験</b><strong>カクテル1杯<em>例</em></strong><i>ご相談中</i><span>「ザ・バー」で、1人1杯のカクテル</span></li><li><b>この日を狙え！朝食付き</b><strong>朝食つき<em>例</em></strong><i>対象日ご相談中</i><span>空いている日程を選んで</span></li></ul></div>
 </article>
 
@@ -507,8 +518,8 @@ body.soudan .pr{border:2px dashed #b58200;background:#fffbea;padding:16px;box-sh
 <div><dt>空港から</dt><dd>モノレールで約10分。旭橋駅と歩道橋で直結</dd></div>
 <div><dt>自由に使える</dt><dd>「リーガ・マルシェ」。24時間使える無料のアメニティ、6〜22時はコーヒーも</dd></div>
 <div><dt>駐車</dt><dd>バレーパーキング 1泊1台 1,500円</dd></div>
-</dl></details><p><a class="txl" href="https://www.jtrip.co.jp/hotel/47346/">リーガのくわしい紹介</a><br><button type="button" class="btn go" data-go="rihga">リーガに泊まるツアーを見る</button></p></div>
-<div class="want" data-w="rihga"><span class="tag"><span class="fin-only">この特集の特典（例）</span><span class="ask-only">これからご相談したい内容</span></span><h3>リーガだけの特典</h3>
+</dl></details><p><a class="txl" href="https://www.jtrip.co.jp/hotel/47346/">リーガのくわしい紹介</a><br><button type="button" class="btn go" data-go="rihga">リーガ専用のツアーを見る</button></p></div>
+<div class="want" data-w="rihga"><span class="tag"><span class="fin-only">専用ツアーの特典（例）</span><span class="ask-only">これからご相談したい内容</span></span><h3>リーガだけの特典</h3>
 <ul><li><b>専用料金</b><strong>この特集だけ<em>例</em></strong><i>ご相談中</i><span>ビューバス、プレミアフロアも</span></li><li><b>館内利用券（1人1泊）</b><strong>1,000円分<em>例</em></strong><i>金額ご相談中</i><span>「Dining19」とバーで</span></li><li><b>ここだけの体験</b><strong>夜景で1杯<em>例</em></strong><i>ご相談中</i><span>夜景の見える席で、1人1杯</span></li><li><b>最後の朝を、ゆっくり</b><strong>1時間延長<em>例</em></strong><i>時間ご相談中</i><span>チェックアウトの延長</span></li></ul></div>
 </article>
 
@@ -529,8 +540,8 @@ body.soudan .pr{border:2px dashed #b58200;background:#fffbea;padding:16px;box-sh
 <div><dt>空港から</dt><dd>モノレールで牧志駅まで約15分、駅から徒歩約3分</dd></div>
 <div><dt>車を借りる</dt><dd>ロビーにレンタカーカウンター</dd></div>
 <div><dt>駐車</dt><dd>1泊 1,500円</dd></div>
-</dl></details><p><a class="txl" href="https://www.jtrip.co.jp/hotel/47011/">オリオンホテルのくわしい紹介</a><br><button type="button" class="btn go" data-go="orion">オリオンに泊まるツアーを見る</button></p></div>
-<div class="want" data-w="orion"><span class="tag"><span class="fin-only">この特集の特典（例）</span><span class="ask-only">これからご相談したい内容</span></span><h3>オリオンホテルだけの特典</h3>
+</dl></details><p><a class="txl" href="https://www.jtrip.co.jp/hotel/47011/">オリオンホテルのくわしい紹介</a><br><button type="button" class="btn go" data-go="orion">オリオン専用のツアーを見る</button></p></div>
+<div class="want" data-w="orion"><span class="tag"><span class="fin-only">専用ツアーの特典（例）</span><span class="ask-only">これからご相談したい内容</span></span><h3>オリオンホテルだけの特典</h3>
 <ul><li><b>専用料金</b><strong>この特集だけ<em>例</em></strong><i>ご相談中</i><span>プレミアツインも</span></li><li><b>館内利用券（1人1泊）</b><strong>1,000円分<em>例</em></strong><i>金額ご相談中</i><span>1階のレストランと公式ストアで</span></li><li><b>ここだけの体験</b><strong>飲み比べ1回<em>例</em></strong><i>ご相談中</i><span>クラフトビールの飲み比べを1回</span></li><li><b>オリオンの記念品</b><strong>1室に1つ<em>例</em></strong><i>ご相談中</i><span>公式ストアの品を、1室に1つ</span></li></ul></div>
 </article>
 </div></section>
@@ -577,7 +588,7 @@ body.soudan .pr{border:2px dashed #b58200;background:#fffbea;padding:16px;box-sh
 <div><dt>プール</dt><dd>3〜10月（11〜2月は休み）</dd></div>
 <div><dt>駐車</dt><dd>無料</dd></div>
 </dl></details><a class="txl" href="https://www.jtrip.co.jp/hotel/47100/">オクマのくわしい紹介</a></div></div>
-<button type="button" class="btn go" data-go="mori">オクマに泊まるツアーを見る</button>
+<button type="button" class="btn go" data-go="mori">オクマ専用のツアーを見る</button>
 </div></section>
 </div>
 <section class="line"><div class="w">
@@ -650,64 +661,80 @@ var TR=[{t:'海と森と街、ぜんぶ',s:'1度で3つの沖縄に泊まりた�
 {t:'海で休んで、最後はバーで一杯',s:'大人の二人旅に',h:['umi','hyatt'],x:0},
 {t:'夜は国際通り、翌日からプール',s:'夜に着いて、翌日から海で過ごす方に',h:['orion','umi'],x:1},
 {t:'オクマに連泊、最後は駅の上',s:'帰りの日に、あわてたくない方に',h:['mori','rihga'],x:0}];
+var SO={mori:{t:'夏オクマ2027☆',s:'販売中。オクマに連泊する、いちばん特典の多いツアー'},umi:{t:'海の前で、何もしない連泊',s:'プールと海のそばから離れたくない方に'},hyatt:{t:'桜坂で、大人の連泊',s:'街歩きと、静かな夜を楽しみたい方に'},rihga:{t:'駅の上で、夜景の連泊',s:'車を使わず、身軽に過ごしたい方に'},orion:{t:'国際通りで、食べて飲む連泊',s:'夜まで街を楽しみたい方に'}};
+var SL=['mori','umi','hyatt','rihga','orion'].sort(function(a,b){return (b===HOST)-(a===HOST)}).map(function(k){return{t:SO[k].t,s:SO[k].s,h:[k],x:0}});
+var D3={umi:['na6','昼はビーチへ。夜はライトアップされたプールを眺めて'],hyatt:['h5','やちむん通りで器を探して、夜は「ザ・バー」で一杯'],rihga:['r5','街で買い物をして、夜はゆっくりお風呂へ'],orion:['qa2','朝食をたっぷり。モノレールで街めぐりへ'],mori:['oa1','バナナボートやカヌーで、海を遊びつくす']};
+var D4={umi:['na8','インドアプールとスパで、最後までゆっくり'],hyatt:['h3','プールサイドで、何もしない午後'],rihga:['r3','14階の朝食から、のんびり始める一日'],orion:['qa3','公式ストアと国際通りで、おみやげ選び'],mori:['oa3','海の見えるテラスで、のんびり']};
+var SW={umi:['カバナ・ガゼボの利用1回','「この日を狙え！」の日は夕食1回'],hyatt:['「ザ・バー」で1人1杯','「この日を狙え！」の日は朝食つき'],rihga:['夜景の見える席で1人1杯','チェックアウト1時間延長'],orion:['クラフトビールの飲み比べ1回','公式ストアの記念品を1室に1つ']};
+var DC={'羽田空港':'HN','伊丹空港・関西空港':'OS','中部空港':'NG','福岡空港':'FK','新千歳空港':'CT','小松空港':'KQ','岡山空港':'OY'};
 var SN={umi:'名城ビーチ',hyatt:'ハイアット',rihga:'リーガ',orion:'オリオン',mori:'オクマ'},CAP={umi:3,hyatt:3,rihga:3,orion:2,mori:5};
-var S={step:0,k:0,type:'air',dep:'羽田空港',n:3,m:2,mo:6,d:0,r:{},go:'午前',bk:'夕方'},FL=HOST;
+var S={m:'solo',f:['umi','mori','hyatt','hyatt'],step:0,k:0,type:'air',dep:'羽田空港',n:3,p:2,mo:6,d:0,r:{},go:'午前',bk:'夕方'},FL=HOST;
 var pane=$('#pane'),W='日月火水木金土';
-if(HOST)for(var z0=0;z0<TR.length;z0++)if(TR[z0].h.indexOf(HOST)>=0){S.k=z0;if(HOST!=='umi'||TR[z0].h.length===2)break}
-function seq(t,n){var a=t.h.slice();while(a.length<n)a.splice(t.x,0,a[t.x]);return a}
+if(HOST&&S.f.indexOf(HOST)<0)S.f=[HOST,'mori','mori','mori'];
+function list(){return S.m==='solo'?SL:TR}
+function cur(){if(S.m!=='free')return list()[S.k];var a=S.f.slice(0,S.n);return{t:'5ホテルから、1泊ごとに',h:a.filter(function(k,i){return a.indexOf(k)===i}),free:1}}
+function real(){return S.m==='solo'&&cur().h[0]==='mori'}
+function murl(){var d='-0'+(S.n+1);return 'https://tour.jtrip.co.jp/tour40/?pid=cal&tourID='+(S.type==='air'?DC[S.dep]+'RJB-010590'+d+'&kID=OKINAWAT':'ZZRJB-010594'+d+'&kID=LANDPACK')+'&type=TW'}
+function seq(t,n){if(t.free)return S.f.slice(0,n);var a=t.h.slice();while(a.length<n)a.splice(t.x,0,a[t.x]);return a}
 function grp(a){var g=[];a.forEach(function(k,i){var l=g[g.length-1];if(l&&l.k===k)l.n++;else g.push({k:k,n:1,s:i})});return g}
 function nm(t,n){return grp(seq(t,n)).map(function(g){return SN[g.k]+g.n+'泊'}).join('＋')}
 function nt(g){return g.n===1?(g.s+1)+'泊目':(g.s+1)+'〜'+(g.s+g.n)+'泊目'}
-function mx(){return Math.min.apply(null,TR[S.k].h.map(function(k){return CAP[k]}))}
-function fit(h){return R.filter(function(x){return x.h===h&&x.cap>=S.m})}
-function norm(){if(S.n<TR[S.k].h.length)S.n=TR[S.k].h.length;if(S.m>mx())S.m=mx();TR[S.k].h.forEach(function(k){var f=fit(k);if(!f.some(function(x){return x.id===S.r[k]}))S.r[k]=f[0].id})}
+function mx(){return S.m==='free'?5:Math.min.apply(null,cur().h.map(function(k){return CAP[k]}))}
+function fit(h){return R.filter(function(x){return x.h===h&&x.cap>=S.p})}
+function norm(){if(S.m==='free')S.f=S.f.map(function(k){return CAP[k]<S.p?'mori':k});else if(S.n<cur().h.length)S.n=cur().h.length;if(S.n<2)S.n=2;if(S.p>mx())S.p=mx();cur().h.forEach(function(k){var f=fit(k);if(!f.some(function(x){return x.id===S.r[k]}))S.r[k]=f[0].id})}
 function day(k){return new Date(2027,S.mo-1,S.d+k)}
 function fd(d){return (d.getMonth()+1)+'月'+d.getDate()+'日（'+W[d.getDay()]+'）'}
 function chips(name,arr,val){return '<div class="ch">'+arr.map(function(a){var v=a.v===undefined?a:a.v,t=a.t||a;return '<label><input type="radio" name="'+name+'" value="'+v+'"'+(String(v)===String(val)?' checked':'')+'><span>'+t+'</span></label>'}).join('')+'</div>'}
 function fs(l,b){return '<fieldset class="fd"><legend>'+l+'</legend>'+b+'</fieldset>'}
 function nav(b,t){return '<div class="nav">'+(b?'<button type="button" class="btn bk" data-s="-1">戻る</button>':'')+'<button type="button" class="btn" data-s="1">'+t+'</button></div>'}
 var T='<span class="fin-only">例</span><span class="ask-only">ご相談中</span>';
-function perks(){var a=seq(TR[S.k],S.n),g='',c=a.filter(function(k){return k==='mori'}).length,
- on=c&&(!S.d||S.step===0||(S.mo>=4&&day(a.lastIndexOf('mori')).getMonth()<10));
- if(c)g+='<li><i'+(on?' class="ok">夏オクマで実施中':'>'+T)+'</i><span>オクマ：'+(on?'館内利用券（1人1泊1,000円分）とオクマパスポート。この特集のツアーに付けられるかは、これからのご相談です。':'この時期の特典')+'</span></li>';
- TR[S.k].h.forEach(function(k){if(k!=='mori')g+='<li><i>'+T+'</i><span>'+H[k].n+'：'+X[k]+'</span></li>'});
- if(S.n>=3)g+='<li><i>'+T+'</i><span>3泊以上：泊まるホテルのうち1軒で、お部屋のグレードアップ</span></li>';
- return '<div class="get"><h4>この旅に付く特典</h4><ul>'+g+'</ul></div><div class="tot"><span>館内利用券の合計 <span class="ex">例</span><br><small>'+S.m+'名・'+S.n+'泊</small></span><strong>'+(S.n*S.m*1000).toLocaleString()+'円分</strong></div><p class="tip">5ホテルとも、1人1泊1,000円分とした場合の例です。</p>'
+function perks(){
+ if(real())return '<div class="get"><h4>販売中のツアーに付く特典</h4><ul><li><i class="ok">販売中</i><span>限定クーポン：1組（ご予約1件）10,000円引き</span></li><li><i class="ok">販売中</i><span>館内利用券：1人1泊1,000円分</span></li><li><i class="ok">販売中</i><span>オクマパスポート：最大3日間遊び放題</span></li><li><i class="ok">販売中</i><span>この日を狙え！：4月25日〜30日は2連泊以上、7月25日〜8月7日は3連泊以上で夕食1回</span></li></ul></div><div class="tot"><span>特典の合計<br><small>大人2名・'+S.n+'泊</small></span><strong>'+(25000+2000*S.n).toLocaleString()+'円相当</strong></div><p class="tip">クーポン、館内利用券、オクマパスポート（大人7,500円）の合計で、夕食は含みません。オクマのご宿泊が2027年4月1日〜10月31日の旅行が対象です。</p>';
+ var a=seq(cur(),S.n),g='',c=a.filter(function(k){return k==='mori'}).length,k0=cur().h[0],
+ on=c&&(!S.d||S.step===0||(S.mo>=4&&day(a.lastIndexOf('mori')).getMonth()<10)),L='<li><i>'+T+'</i><span>',E='</span></li>';
+ if(S.m==='solo')g=L+'館内利用券：1人1泊1,000円分'+E+SW[k0].map(function(x){return L+x+E}).join('')+(S.n>=3?L+'3泊以上：お部屋のグレードアップ'+E:'');
+ else if(S.m==='free'&&S.step<2)g=L+'泊まったホテルの館内利用券：1人1泊1,000円分'+E;
+ else{if(c)g+='<li><i'+(on?' class="ok">夏オクマで実施中':'>'+T)+'</i><span>オクマ：'+(on?'館内利用券（1人1泊1,000円分）とオクマパスポート。この特集のツアーに付けられるかは、これからのご相談です。':'館内利用券（1人1泊1,000円分）')+E;
+  cur().h.forEach(function(k){if(k!=='mori')g+=L+H[k].n+'：館内利用券（1人1泊1,000円分）'+E})}
+ return '<div class="get"><h4>この旅に付く特典</h4><ul>'+g+'</ul></div><div class="tot"><span>館内利用券の合計 <span class="ex">例</span><br><small>'+S.p+'名・'+S.n+'泊</small></span><strong>'+(S.n*S.p*1000).toLocaleString()+'円分</strong></div>'+(S.m==='solo'?'':'<p class="tip">体験や夕食などの特典は、ホテル専用のツアーに付ける案です。</p>')
  +'<div class="pr" data-w="price"><span>専用料金（1名）</span><strong class="fin-only">00,000円〜</strong><strong class="ask-only">ご相談中</strong><p>料金が決まると、ここに入ります。</p></div>'}
-function fixed(){return '<p class="jt">ここからJ-TRIPの予約画面（見本）</p><div class="fixd"><b>ホテルは決まっています</b><ul>'+grp(seq(TR[S.k],S.n)).map(function(g){return '<li><span>'+nt(g)+'</span>'+H[g.k].f+'</li>'}).join('')+'</ul><p>'+(S.type==='air'?S.dep+'発・':'ランドパック・')+S.n+'泊'+(S.n+1)+'日'+(S.d&&S.step>1?'・'+fd(day(0))+'から・'+S.m+'名1室':'')+'</p></div>'}
+function fixed(){if(S.m==='free'&&S.step<3)return '<p class="jt">ここからJ-TRIPの予約画面（見本）</p><div class="fixd"><b>'+(S.type==='air'?S.dep+'発・':'ランドパック・')+S.n+'泊'+(S.n+1)+'日'+(S.d&&S.step>1?'・'+fd(day(0))+'から・'+S.p+'名1室':'')+'</b><p>ホテルは、'+(S.step===1?'次の画面で1泊ごとに選びます。':'ここで1回だけ選びます。')+'</p></div>';return '<p class="jt">ここからJ-TRIPの予約画面（見本）</p><div class="fixd"><b>ホテルは決まっています</b><ul>'+grp(seq(cur(),S.n)).map(function(g){return '<li><span>'+nt(g)+'</span>'+H[g.k].f+'</li>'}).join('')+'</ul><p>'+(S.type==='air'?S.dep+'発・':'ランドパック・')+S.n+'泊'+(S.n+1)+'日'+(S.d&&S.step>1?'・'+fd(day(0))+'から・'+S.p+'名1室':'')+'</p></div>'}
 var V=[function(){
- var t=TR[S.k],a=seq(t,S.n),ns=[2,3,4].filter(function(n){return n>=t.h.length}).map(function(n){return{v:n,t:n+'泊'}}),li='';
- for(var i=0;i<=S.n;i++){var k=a[i],q=a[i-1],same=i>0&&k===q,l=[];
+ var t=cur(),a=seq(t,S.n),fr=S.m==='free',rl=real(),run=0,go=rl?'<div class="nav"><a class="btn" href="'+murl()+'" target="_blank" rel="noopener">J-TRIPで日付と料金を見る</a></div>':nav(0,fr?'日付と人数を選ぶ':'このツアーの日付を選ぶ'),ns=[2,3,4].filter(function(n){return fr||n>=t.h.length}).map(function(n){return{v:n,t:n+'泊'}}),li='';
+ for(var i=0;i<=S.n;i++){var k=a[i],q=a[i-1],same=i>0&&k===q,l=[],dd,ph;run=same?run+1:0;dd=run===1?D2[k]:run===2?D3[k]&&D3[k][1]:run===3?D4[k]&&D4[k][1]:DO[k];ph=run===1?P2[k]:run===2?D3[k]&&D3[k][0]:run===3?D4[k]&&D4[k][0]:P1[k];
   if(i===0){if(S.type==='air')l.push(S.dep+'から那覇へ');l.push(k==='umi'?'レンタカーで約20分':k==='mori'?'レンタカーで約100分':k==='rihga'?'モノレールで約10分、旭橋駅へ':'モノレールで約15分、牧志駅へ')}
   else if(i<S.n&&!same){if(k==='mori')l.push(q==='rihga'||q==='hyatt'?'レンタカーで北へ。'+(q==='rihga'?'13:15':'13:00')+'発の無料シャトルバスもあります（要予約）':'レンタカーで北へ、やんばるの森を目指して');else l.push(SN[k]+'へ移動')}
-  if(i<S.n){l.push(same?D2[k]:DO[k]);li+='<li class="ph"><div class="dp"><img src="'+SRC[(same?P2:P1)[k]]+'" alt=""></div><div><time>'+(i+1)+'日目</time><b>'+H[k].f+'</b>'+l.join('<br>')+'</div></li>'}
+  if(i<S.n){l.push(dd);li+='<li class="ph"><div class="dp"><img src="'+SRC[ph]+'" alt=""></div><div><time>'+(i+1)+'日目</time><b>'+H[k].f+'</b>'+l.join('<br>')+'</div></li>'}
   else li+='<li><time>'+(i+1)+'日目</time><div>'+(S.type==='air'?'那覇から'+S.dep+'へ':'おみやげを選んで、空港へ')+'</div></li>'}
- return '<h3 tabindex="-1">'+nm(t,S.n)+'</h3>'+fs('ツアーの形',chips('type',[{v:'air',t:'飛行機付き'},{v:'land',t:'ランドパック（ホテル＆レンタカー）'}],S.type))
+ return '<h3 tabindex="-1">'+(fr?'5ホテルから、自由に選ぶ':nm(t,S.n))+'</h3>'+fs('ツアーの形',chips('type',[{v:'air',t:'飛行機付き'},{v:'land',t:'ランドパック（ホテル＆レンタカー）'}],S.type))
  +'<div class="two2">'+(S.type==='air'?'<div class="fd"><label class="l" for="dep">出発地</label><select id="dep" name="dep">'+['羽田空港','伊丹空港・関西空港','中部空港','福岡空港','新千歳空港','小松空港','岡山空港'].map(function(d){return '<option'+(d===S.dep?' selected':'')+'>'+d+'</option>'}).join('')+'</select></div>':'')
- +fs('泊数',chips('n',ns,S.n))+'</div>'+nav(0,'このツアーの日付を選ぶ')+'<p class="last">次の画面は、このホテルが決まった状態で開きます。</p>'
- +'<div class="shi" style="margin-top:22px"><div class="top"><img src="'+SRC[CV[t.h.indexOf(HOST)>=0?HOST:t.h[Math.min(1,t.h.length-1)]]]+'" alt=""><p><small>'+S.n+'泊'+(S.n+1)+'日の、旅のしおり</small>'+t.t+'</p></div><ol>'+li+'</ol></div>'+perks()+nav(0,'このツアーの日付を選ぶ')
+ +fs('泊数',chips('n',ns,S.n))+'</div>'+go+'<p class="last">'+(rl?'販売中のツアーが、この出発地と泊数で開きます。':fr?'ホテルは、J-TRIPの予約画面で1回だけ選びます。':'次の画面は、このホテルが決まった状態で開きます。')+'</p>'+(fr?'<ul class="five">'+Object.keys(H).map(function(k){return '<li><img src="'+SRC[P1[k]]+'" alt=""><b>'+SN[k]+'</b></li>'}).join('')+'</ul>':'<div class="shi" style="margin-top:22px"><div class="top"><img src="'+SRC[CV[t.h.indexOf(HOST)>=0?HOST:t.h[Math.min(1,t.h.length-1)]]]+'" alt=""><p><small>'+S.n+'泊'+(S.n+1)+'日の、旅のしおり</small>'+t.t+'</p></div><ol>'+li+'</ol></div>')+perks()+go
 },function(){
  var f=new Date(2027,S.mo-1,1).getDay(),l=new Date(2027,S.mo,0).getDate(),c='';for(var i=0;i<f;i++)c+='<span></span>';
  for(i=1;i<=l;i++)c+='<button type="button" data-d="'+i+'" aria-pressed="'+(S.d===i)+'" aria-label="'+S.mo+'月'+i+'日">'+i+'<small>00,000</small></button>';
  var ms=[1,2,3,4,5].slice(0,mx()).map(function(m){return{v:m,t:m+'名'}});
- return fixed()+'<h3 tabindex="-1">日付と人数を選ぶ</h3>'+fs('1室に泊まる人数',chips('m',ms,S.m))
+ return fixed()+'<h3 tabindex="-1">日付と人数を選ぶ</h3>'+fs('1室に泊まる人数',chips('p',ms,S.p))
  +'<div class="fd"><label class="l" for="mo">'+(S.type==='air'?'出発日':'1泊目の日')+'</label><select id="mo" name="mo">'+[4,5,6,7,8,9,10].map(function(m){return '<option value="'+m+'"'+(m===S.mo?' selected':'')+'>2027年'+m+'月</option>'}).join('')+'</select><div class="cal"><i>日</i><i>月</i><i>火</i><i>水</i><i>木</i><i>金</i><i>土</i>'+c+'</div><p class="tip">「00,000」には、専用料金が決まると金額が入ります。</p><p class="warn" id="nod" hidden>日付を選んでください。</p></div>'+nav(1,'お部屋を選ぶ')
 },function(){
- norm();return fixed()+'<h3 tabindex="-1">お部屋と便を選ぶ</h3>'+grp(seq(TR[S.k],S.n)).map(function(g){return '<div class="nt2"><p>'+nt(g)+'　'+H[g.k].f+'</p><div class="bd"><div class="rr" style="margin:0" role="radiogroup" aria-label="'+SN[g.k]+'のお部屋">'+fit(g.k).map(function(x){return '<label><input type="radio" name="r'+g.k+'" data-r="'+g.k+'" value="'+x.id+'"'+(x.id===S.r[g.k]?' checked':'')+'><span class="i"><img src="'+x.s+'" alt=""></span><span><b>'+x.n+'</b><small>'+x.z+'</small></span></label>'}).join('')+'</div></div></div>'}).join('')
+ norm();return fixed()+'<h3 tabindex="-1">'+(S.m==='free'?'ホテル・お部屋・便を選ぶ':'お部屋と便を選ぶ')+'</h3>'+(S.m==='free'?'<div class="two2">'+S.f.slice(0,S.n).map(function(k,i){return '<div class="fd"><label class="l" for="f'+i+'">'+(i+1)+'泊目　'+fd(day(i))+'</label><select id="f'+i+'" data-f="'+i+'">'+Object.keys(H).filter(function(x){return CAP[x]>=S.p}).map(function(x){return '<option value="'+x+'"'+(x===k?' selected':'')+'>'+H[x].f+'</option>'}).join('')+'</select></div>'}).join('')+'</div>':'')+grp(seq(cur(),S.n)).map(function(g){return '<div class="nt2"><p>'+nt(g)+'　'+H[g.k].f+'</p><div class="bd"><div class="rr" style="margin:0" role="radiogroup" aria-label="'+SN[g.k]+'のお部屋">'+fit(g.k).map(function(x){return '<label><input type="radio" name="r'+g.k+'" data-r="'+g.k+'" value="'+x.id+'"'+(x.id===S.r[g.k]?' checked':'')+'><span class="i"><img src="'+x.s+'" alt=""></span><span><b>'+x.n+'</b><small>'+x.z+'</small></span></label>'}).join('')+'</div></div></div>'}).join('')
  +(S.type==='air'?'<div class="two2">'+fs('行きの便',chips('go',['午前','午後','夜'],S.go))+fs('帰りの便',chips('bk',['午前','午後','夕方'],S.bk))+'</div>':'')+nav(1,'内容を確認する')
 },function(){
- norm();var g=grp(seq(TR[S.k],S.n));
- return '<p class="jt">ここからJ-TRIPの予約画面（見本）</p><h3 tabindex="-1">予約内容の確認</h3><dl class="fx" style="margin-top:0"><div><dt>日程</dt><dd>'+fd(day(0))+'〜'+fd(day(S.n))+'<br>'+S.n+'泊'+(S.n+1)+'日・1室'+S.m+'名</dd></div>'
+ norm();var g=grp(seq(cur(),S.n));
+ return '<p class="jt">ここからJ-TRIPの予約画面（見本）</p><h3 tabindex="-1">予約内容の確認</h3><dl class="fx" style="margin-top:0"><div><dt>日程</dt><dd>'+fd(day(0))+'〜'+fd(day(S.n))+'<br>'+S.n+'泊'+(S.n+1)+'日・1室'+S.p+'名</dd></div>'
  +(S.type==='air'?'<div><dt>飛行機</dt><dd>行き '+S.dep+'→那覇（'+S.go+'）<br>帰り 那覇→'+S.dep+'（'+S.bk+'）</dd></div>':'')
  +g.map(function(x){var r=R.filter(function(y){return y.id===S.r[x.k]})[0];return '<div><dt>'+nt(x)+'</dt><dd><b>'+H[x.k].f+'</b><br>'+r.n+'</dd></div>'}).join('')+'</dl>'+perks()
  +'<div class="nav"><button type="button" class="btn bk" data-s="-1">戻る</button><button type="button" class="btn" id="fin">予約へ進む</button></div><p class="last" id="msg" role="status"></p>'
 }];
-function cards(){var b=$('#tours');b.innerHTML=TR.map(function(t,i){if(FL&&t.h.indexOf(FL)<0)return '';return '<button type="button" data-t0="'+i+'" aria-pressed="'+(i===S.k)+'"><span class="pp">'+t.h.map(function(k){return '<img src="'+SRC[P1[k]]+'" alt="">'}).join('')+'</span><b>'+t.t+'</b><span class="hh2">'+t.h.map(function(k){return SN[k]}).join(' ＋ ')+'</span><small>'+t.s+'</small></button>'}).join('');
- $('#all').hidden=!FL;$('#bh').textContent=FL?SN[FL]+'に泊まるツアー':'ツアーを選ぶ'}
-function draw(f){norm();pane.innerHTML=V[S.step]();$$('#stp li').forEach(function(l,i){l.classList.toggle('on',i===S.step);if(i===S.step)l.setAttribute('aria-current','step');else l.removeAttribute('aria-current')});if(f){$('.scr').scrollIntoView();scrollBy(0,-56);$('h3',pane).focus({preventScroll:true})}}
+var BS={solo:'1つのホテルに連泊する、いちばん特典の多いツアーです。',combo:'泊まるホテルの組み合わせが決まっているツアーです。',free:'5つのホテルから、1泊ごとに自由に選べるツアーです。'},BC={solo:'「夏オクマ2027☆」は販売中です。ほかの4つは、これから造る専用ツアーの例です。',combo:'8つの組み合わせは、これから造る専用ツアーの例です。',free:'1泊ごとに選べるツアーは、造れるかを確認中です。'};
+function cards(){var b=$('#tours'),s=S.m==='solo';b.className='tours '+S.m;b.hidden=S.m==='free';b.innerHTML=S.m==='free'?'':list().map(function(t,i){if(!s&&FL&&t.h.indexOf(FL)<0)return '';var k=t.h[0];return '<button type="button" data-t0="'+i+'" aria-pressed="'+(i===S.k)+'"><span class="pp">'+(s?[P1[k],P2[k]]:t.h.map(function(x){return P1[x]})).map(function(x){return '<img src="'+SRC[x]+'" alt="">'}).join('')+'</span>'+(s?'<span class="bd2'+(k==='mori'?' ok">販売中':'">例')+'</span>':'')+'<b>'+t.t+'</b><span class="hh2">'+(s?SN[k]+'に連泊':t.h.map(function(x){return SN[x]}).join(' ＋ '))+'</span><small>'+t.s+'</small></button>'}).join('');
+ $('#all').hidden=S.m!=='combo'||!FL;$('#bs').textContent=BS[S.m];$('#bc').textContent=BC[S.m];$$('#kind button').forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-m')===S.m)})}
+function tab(m,k){S.m=m;S.step=0;S.r={};S.k=0;if(m==='solo'&&k)SL.forEach(function(t,i){if(t.h[0]===k)S.k=i});if(m==='combo'&&FL)for(var i=0;i<TR.length;i++)if(TR[i].h.indexOf(FL)>=0){S.k=i;break}cards();$('#tours').scrollLeft=0;draw()}
+$('#kind').addEventListener('click',function(e){var b=e.target.closest('button');if(b)tab(b.getAttribute('data-m'))});
+function draw(f){norm();pane.innerHTML=V[S.step]();$('#stp').hidden=real();$('#bt').textContent=real()?'販売中のツアーへ進みます。':'見本のページです。実際の予約はされません。';$$('#stp li').forEach(function(l,i){l.classList.toggle('on',i===S.step);if(i===S.step)l.setAttribute('aria-current','step');else l.removeAttribute('aria-current')});if(f){$('.scr').scrollIntoView();scrollBy(0,-56);$('h3',pane).focus({preventScroll:true})}}
 pane.addEventListener('change',function(e){var t=e.target,i;
+ if((i=t.getAttribute('data-f'))!==null){S.f[+i]=t.value;draw();$('#f'+i).focus({preventScroll:true});return}
  if((i=t.getAttribute('data-r'))!==null){S.r[i]=t.value;return}
- S[t.name]=/^(n|m|mo)$/.test(t.name)?+t.value:t.value;if(t.name==='mo')S.d=0;
+ S[t.name]=/^(n|p|mo)$/.test(t.name)?+t.value:t.value;if(t.name==='mo')S.d=0;
  if(/^(go|bk)$/.test(t.name))return;
  draw();var c=t.type==='radio'?$('input[name='+t.name+']:checked',pane):$('#'+t.name);if(c)c.focus({preventScroll:true})});
 pane.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
@@ -717,8 +744,8 @@ pane.addEventListener('click',function(e){var b=e.target.closest('button');if(!b
  if(S.step===1&&d>0&&!S.d){$('#nod').hidden=false;$('#nod').scrollIntoView({block:'center'});return}
  S.step+=d;draw(1)});
 $('#tours').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S.k=+b.getAttribute('data-t0');S.step=0;S.r={};$$('#tours button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});draw()});
-$('#all').addEventListener('click',function(){FL='';cards();$('#tours').scrollLeft=0;$('#tours button').focus({preventScroll:true})});
-$$('[data-go]').forEach(function(b){b.addEventListener('click',function(){FL=b.getAttribute('data-go');for(var i=0;i<TR.length;i++)if(TR[i].h.indexOf(FL)>=0){S.k=i;break}S.step=0;S.r={};cards();$('#tours').scrollLeft=0;draw();$('#book').scrollIntoView();$('#tours button').focus({preventScroll:true})})});
+$('#all').addEventListener('click',function(){FL='';tab('combo');$('#tours').scrollLeft=0;$('#tours button').focus({preventScroll:true})});
+$$('[data-go]').forEach(function(b){b.addEventListener('click',function(){tab('solo',b.getAttribute('data-go'));$('#book').scrollIntoView();var p=$('#tours [aria-pressed=true]');$('#tours').scrollLeft=p.offsetLeft-$('#tours').offsetLeft-20;p.focus({preventScroll:true})})});
 /* ホテルごとの入口 */
 var HL={umi:['糸満市・琉球ホテル＆リゾート 名城ビーチ','名城ビーチから、<br>はじまる沖縄。'],hyatt:['那覇・ハイアット リージェンシー 那覇 沖縄','桜坂の夜から、<br>はじまる沖縄。'],rihga:['那覇・リーガロイヤルグラン沖縄','旭橋の夜景から、<br>はじまる沖縄。'],orion:['那覇・琉球オリオンホテル 那覇国際通り','国際通りの一杯から、<br>はじまる沖縄。'],mori:['国頭村・オクマ プライベートビーチ ＆ リゾート','オクマの海から、<br>はじまる沖縄。']};
 if(HOST){var im=function(k){return '<img src="'+SRC[H[k].p]+'" alt="">'},ks=Object.keys(H).filter(function(k){return k!==HOST}),he=$('.hero');
